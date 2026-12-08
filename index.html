@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نجومي NJOOMI – كل إنجاز يستاهل نجمة</title>
+<meta name="description" content="NJOOMI (نجومي) is a family stars and rewards app in Arabic and English. Parents add tasks, children earn stars, and the family chooses the rewards together.">
+<meta name="theme-color" content="#0F4C40">
+<link rel="canonical" href="https://njoomi.net/">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://njoomi.net/">
+<meta property="og:title" content="NJOOMI نجومي – Every achievement deserves a star">
+<meta property="og:description" content="A family stars and rewards app in Arabic and English. Kids earn stars for daily tasks; parents pick the rewards.">
+<meta property="og:image" content="https://njoomi.net/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/Tajawal-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ali.webp" as="image">
+<style>
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+
+:root{
+  --sky:#0F4C40;      /* night-green sky, from the app icon */
+  --sky-deep:#0A372E;
+  --gold:#FDD26E;     /* the star */
+  --glow:#F5B82E;
+  --mint:#BFE3D3;     /* Ali's shirt */
+  --page:#F3FAF6;     /* mint-white paper */
+  --ink:#12302A;
+  --ink-soft:#4A645C;
+  --line:#D5E8DF;
+  --r-lg:28px; --r-md:16px;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Tajawal,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--page);font-size:18px;line-height:1.65}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:8px}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:10px;z-index:20;font-weight:700}
+.skip:focus{top:12px}
+
+/* ---------- header ---------- */
+.top{position:absolute;inset-inline:0;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:22px;letter-spacing:.01em}
+.brand img{width:40px;height:40px;border-radius:11px}
+.brand small{font-weight:500;color:var(--mint);font-size:15px}
+.top nav{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.lang{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.lang:hover{border-color:#fff}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:inherit;font-weight:800;font-size:18px;text-decoration:none;cursor:pointer;border:0}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 6px 0 var(--glow)}
+.btn-gold:hover{transform:translateY(-1px)}
+.btn-gold:active{transform:translateY(4px);box-shadow:0 2px 0 var(--glow)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:15px;box-shadow:0 4px 0 var(--glow)}
+.soon{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-size:15px;font-weight:500}
+.soon svg{flex:none}
+
+/* ---------- hero: the night sky ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 80% at 75% 30%, #17604F 0%, var(--sky) 45%, var(--sky-deep) 100%);
+  padding:110px 0 0}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FDE6A4;opacity:.55;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.12}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;min-height:600px}
+.hero h1{margin:0;font-weight:800;font-size:clamp(42px,6.4vw,78px);line-height:1.05;letter-spacing:-.01em}
+.hero h1 .name{display:block;color:var(--gold);font-size:.55em;margin-bottom:12px;letter-spacing:0}
+html[lang=en] .hero h1{letter-spacing:-.02em}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:#DCEFE7;max-width:30em;margin:22px 0 32px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px}
+
+/* Ali's stage */
+.stage{position:relative;height:600px;align-self:end}
+.ali{position:absolute;inset-inline-end:4%;bottom:74px;width:min(360px,80%);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));transform-origin:50% 90%}
+.ali.cheer{animation:cheer .9s cubic-bezier(.3,1.6,.5,1) 2}
+@keyframes cheer{0%,100%{translate:0 0}40%{translate:0 -26px}}
+.bubble{position:absolute;z-index:2;inset-inline-start:0;top:24px;max-width:270px;margin:0;background:#fff;color:var(--ink);border-radius:22px;padding:14px 18px;font-weight:700;font-size:17px;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.bubble::after{content:"";position:absolute;bottom:-10px;inset-inline-end:46px;width:22px;height:22px;background:#fff;transform:rotate(45deg);border-radius:4px}
+.bubble .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bubble .acts .lang{color:var(--ink);border-color:var(--line)}
+
+/* the jar: five stars Ali is collecting */
+.jar{position:absolute;inset-inline:0;bottom:16px;display:flex;justify-content:center;gap:8px;padding:10px 16px;margin-inline:auto;width:max-content;background:rgba(0,0,0,.22);border-radius:999px}
+.jar svg{width:30px;height:30px}
+.jar .slot path{fill:none;stroke:rgba(253,210,110,.55);stroke-width:2}
+.jar .slot.on path{fill:var(--gold);stroke:var(--gold)}
+.jar .slot.on{animation:pop .35s ease-out}
+@keyframes pop{50%{transform:scale(1.35)}}
+
+/* tappable stars in the sky */
+.sky-star{position:absolute;width:58px;height:58px;padding:8px;border:0;background:transparent;cursor:pointer;border-radius:50%;animation:bob 3.2s ease-in-out infinite}
+.sky-star svg{width:100%;height:100%;filter:drop-shadow(0 0 10px rgba(253,210,110,.85))}
+.sky-star path{fill:var(--gold)}
+.sky-star:hover svg{transform:scale(1.15) rotate(-8deg)}
+.sky-star.gone{visibility:hidden}
+@keyframes bob{50%{translate:0 -9px}}
+.flyer{position:fixed;width:42px;height:42px;pointer-events:none;z-index:30;transition:transform .7s cubic-bezier(.5,-.3,.6,1),opacity .7s}
+.flyer path{fill:var(--gold)}
+
+.hero-foot{position:relative;height:70px;background:var(--page);clip-path:ellipse(75% 100% at 50% 100%);margin-top:-1px}
+
+/* ---------- sections ---------- */
+section{padding:88px 0}
+h2{font-size:clamp(32px,4.2vw,48px);line-height:1.15;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+.intro{color:var(--ink-soft);max-width:36em;margin:0 0 48px;font-size:19px}
+
+/* how it works — a real sequence, so it is numbered */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;inset-inline:8%;border-top:3px dashed var(--line)}
+.steps li{position:relative}
+.num{position:relative;width:68px;height:68px;display:grid;place-items:center;margin-bottom:18px;font-weight:800;font-size:24px;color:var(--ink)}
+.num svg{position:absolute;inset:0;width:100%;height:100%}
+.num svg path{fill:var(--gold);stroke:var(--page);stroke-width:5;paint-order:stroke}
+.num span{position:relative;top:3px}
+.steps h3{margin:0 0 6px;font-size:22px}
+.steps p{margin:0;color:var(--ink-soft)}
+
+/* two audiences */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.side{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:34px}
+.side.kids{background:var(--mint);border-color:var(--mint)}
+.side header{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.side header img{width:96px;height:96px;border-radius:50%}
+.side h3{margin:0;font-size:26px;line-height:1.2}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding-inline-start:32px;margin-bottom:12px}
+.ticks li::before{content:"";position:absolute;inset-inline-start:0;top:7px;width:18px;height:18px;background:var(--sky);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat}
+.side.kids .ticks li::before{background:var(--ink)}
+:root{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.8l-6.3 3.4L7 14.1 1.8 9.2l7.1-.9z'/%3E%3C/svg%3E")}
+
+/* promise band */
+.promise{background:var(--sky);color:#fff}
+.promise h2{color:#fff}
+.promise .intro{color:#CFE6DD}
+.vows{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 48px;margin:0;padding:0;list-style:none}
+.vows li{border-top:1.5px solid rgba(255,255,255,.18);padding-top:18px}
+.vows strong{display:block;font-size:21px;color:var(--gold);margin-bottom:4px}
+.vows span{color:#DCEFE7}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1.5px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:20px;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;line-height:1;color:var(--sky);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:var(--ink-soft)}
+.faq a{color:var(--sky);font-weight:700}
+
+/* closing */
+.closing{padding:0 0 88px}
+.closing .card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;background:var(--sky);color:#fff;border-radius:var(--r-lg);padding:28px 40px;overflow:hidden}
+.closing img{width:120px;margin-block:-10px -40px}
+.closing h2{font-size:clamp(26px,3vw,34px);margin:0}
+.closing p{margin:4px 0 0;color:#CFE6DD}
+
+footer{border-top:1.5px solid var(--line);padding:30px 0 40px;color:var(--ink-soft);font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer a{color:var(--ink);font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .copy{margin-inline-start:auto}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero{padding-top:96px}
+  .hero-grid{grid-template-columns:1fr;min-height:0;text-align:start}
+  .stage{height:480px}
+  .ali{inset-inline-start:auto;inset-inline-end:0;width:min(270px,64%)}
+  .bubble{top:10px;max-width:200px;font-size:16px}
+  .stage{margin-top:20px}
+  .steps,.pair,.vows{grid-template-columns:1fr}
+  .steps::before{display:none}
+  .closing .card{grid-template-columns:1fr;text-align:center;padding:32px 24px}
+  .closing img{margin:0 auto -20px;order:3}
+  .closing .btn{justify-self:center}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .brand small{display:none}
+  .top .btn-sm{display:none}
+  section{padding:64px 0}
+  .side{padding:24px}
+  .sky-star{width:52px;height:52px}
+  footer .copy{margin-inline-start:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">تخطَّ إلى المحتوى</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="NJOOMI">
+      <img src="img/logo.png" alt="" width="40" height="40">
+      <span data-t="brand">نجومي</span> <small data-t="brandAlt">NJOOMI</small>
+    </a>
+    <nav>
+      <button class="lang" type="button" id="langBtn" lang="en">English</button>
+      <a class="btn btn-gold btn-sm" href="https://hussainalhaj.github.io/njoomi/" data-t="openShort">افتح التطبيق</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title" style="padding-bottom:0">
+  <div class="dust" id="dust" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <h1 id="hero-title"><span class="name" data-t="name">نجومي</span><span data-t="h1">كل إنجاز يستاهل نجمة</span></h1>
+      <p class="lead" data-t="lead">تطبيق عائلي يحوّل المهام اليومية إلى نجوم. يضيف الوالدان المهام، ويجمع الأطفال النجوم، ثم تختار العائلة المكافآت معًا.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="https://hussainalhaj.github.io/njoomi/" data-t="open">ابدأ مع عائلتك</a>
+        <span class="soon">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#BFE3D3" d="M4 3.5v17a1 1 0 0 0 1.5.9l14.2-8.5a1 1 0 0 0 0-1.8L5.5 2.6A1 1 0 0 0 4 3.5z"/></svg>
+          <span data-t="soon">قريبًا على Google Play و App Store</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <p class="bubble" id="bubble" aria-live="polite"><span id="bubbleText" data-t="hi">مرحبًا، أنا علي! اضغط على النجوم وأعطني خمس نجمات.</span></p>
+      <img class="ali" id="ali" src="img/ali.webp" width="436" height="527" alt="" data-t-alt="aliAlt">
+      <div class="jar" id="jar" role="img" aria-label="0 / 5"></div>
+    </div>
+  </div>
+  <div class="hero-foot" aria-hidden="true"></div>
+</section>
+
+<section aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title" data-t="howT">كيف يعمل نجومي</h2>
+    <p class="intro" data-t="howI">ثلاث خطوات بسيطة، وتصبح المهام اليومية لعبة يحبها الجميع.</p>
+    <ol class="steps">
+      <li>
+        <div class="num"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.8l-6.3 3.4L7 14.1 1.8 9.2l7.1-.9z"/></svg><span>1</span></div>
+        <h3 data-t="s1T">الوالدان يضيفان المهام</h3>
+        <p data-t="s1">الصلاة، الواجبات، ترتيب الغرفة… ولكل مهمة عدد نجوم. ويمكن للمهام أن تتوقف تلقائيًا في عطلة نهاية الأسبوع والإجازات.</p>
+      </li>
+      <li>
+        <div class="num"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.8l-6.3 3.4L7 14.1 1.8 9.2l7.1-.9z"/></svg><span>2</span></div>
+        <h3 data-t="s2T">الأطفال يجمعون النجوم</h3>
+        <p data-t="s2">ينجز الطفل المهمة من جهازه، ويوافق أحد الوالدين، فتنضم النجوم إلى رصيده.</p>
+      </li>
+      <li>
+        <div class="num"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.8l-6.3 3.4L7 14.1 1.8 9.2l7.1-.9z"/></svg><span>3</span></div>
+        <h3 data-t="s3T">النجوم تتحول إلى مكافآت</h3>
+        <p data-t="s3">مكافآت تختارونها معًا، مع صورها، أو مكافأة حلم يدّخر الطفل نجومه لها يومًا بعد يوم.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="pair-title" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="pair-title" data-t="pairT">مصمم للوالدين والأطفال</h2>
+    <p class="intro" data-t="pairI">كل فرد في العائلة يرى ما يحتاجه فقط، بلغته المفضلة: العربية أو الإنجليزية.</p>
+    <div class="pair">
+      <article class="side">
+        <header><img src="img/parents.webp" alt="" width="96" height="96"><h3 data-t="parT">للوالدين</h3></header>
+        <ul class="ticks">
+          <li data-t="p1">قوالب مهام جاهزة، أو مهامكم الخاصة</li>
+          <li data-t="p2">موافقة على المهام وطلبات المكافآت بلمسة واحدة</li>
+          <li data-t="p3">ولي أمر ثانٍ يشارككم المتابعة</li>
+          <li data-t="p4">تذكيرات يومية وأسبوعية حتى لا تفوتكم موافقة</li>
+        </ul>
+      </article>
+      <article class="side kids">
+        <header><img src="img/ali-face.webp" alt="" width="96" height="96"><h3 data-t="kidT">للأطفال</h3></header>
+        <ul class="ticks">
+          <li data-t="k1">بدون بريد إلكتروني: يُربط الجهاز برمز من الوالدين</li>
+          <li data-t="k2">مهام اليوم واضحة وكبيرة وسهلة اللمس</li>
+          <li data-t="k3">متجر مكافآت بالصور، وعدّاد يوضح كم بقي</li>
+          <li data-t="k4">يعمل على الآيباد من المتصفح، وعلى أجهزة أندرويد</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="promise" aria-labelledby="promise-title">
+  <div class="wrap">
+    <h2 id="promise-title" data-t="proT">وعدنا للعائلات</h2>
+    <p class="intro" data-t="proI">النجوم وسيلة تشجيع داخل البيت، لا أكثر.</p>
+    <ul class="vows">
+      <li><strong data-t="v1T">بلا إعلانات</strong><span data-t="v1">ولا تتبع لسلوك الأطفال، ولا تتبع للموقع، ولا ملفات عامة للأطفال.</span></li>
+      <li><strong data-t="v2T">الاحتياجات الأساسية ليست مكافأة</strong><span data-t="v2">الطعام والتعليم والرعاية والنوم والحب لا تُربط بالنجوم أبدًا.</span></li>
+      <li><strong data-t="v3T">النجوم لا تُشترى ولا تُباع</strong><span data-t="v3">وإذا اخترتم مكافأة مالية، يقدّمها الوالدان بأنفسهم خارج التطبيق.</span></li>
+      <li><strong data-t="v4T">بياناتكم ملك لكم</strong><span data-t="v4">بيانات كل عائلة منفصلة تمامًا، ويمكنكم تصديرها أو حذفها نهائيًا في أي وقت.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="faq-title">
+  <div class="wrap"><div class="faq">
+    <h2 id="faq-title" data-t="faqT">أسئلة شائعة</h2>
+    <details><summary data-t="q1">هل نجومي مجاني؟</summary><p data-t="a1">نعم، يمكنكم استخدامه مجانًا الآن من المتصفح.</p></details>
+    <details><summary data-t="q2">على أي أجهزة يعمل؟</summary><p data-t="a2">يعمل من متصفح أي جهاز، بما في ذلك الآيباد والآيفون. تطبيق أندرويد ونسخة App Store في الطريق.</p></details>
+    <details><summary data-t="q3">هل يحتاج طفلي إلى بريد إلكتروني؟</summary><p data-t="a3">لا. يُنشئ أحد الوالدين حساب العائلة، ثم يُربط جهاز الطفل برمز قصير.</p></details>
+    <details><summary data-t="q4">هل يمكن لأكثر من ولي أمر استخدامه؟</summary><p data-t="a4">نعم. يدعو صاحب الحساب ولي أمر ثانيًا بالبريد الإلكتروني أو برمز دعوة.</p></details>
+    <details><summary data-t="q5">كيف أحذف حسابي وبياناتي؟</summary><p><span data-t="a5">من الإعدادات داخل التطبيق: «حذف حسابي نهائيًا». التفاصيل في</span> <a href="privacy.html" data-t="privacyLink">سياسة الخصوصية</a>.</p></details>
+  </div></div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <div class="card">
+      <img src="img/ali-face.webp" alt="" width="120" height="120">
+      <div><h2 data-t="endT">جاهزون لأول نجمة؟</h2><p data-t="endI">أنشئوا حساب العائلة وأضيفوا أول مهمة اليوم.</p></div>
+      <a class="btn btn-gold" href="https://hussainalhaj.github.io/njoomi/" data-t="open">ابدأ مع عائلتك</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:support@njoomi.net">support@njoomi.net</a>
+    <a href="privacy.html" data-t="privacy">الخصوصية وشروط الاستخدام</a>
+    <span class="copy" data-t="copy">© 2026 نجومي</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var T={
+    ar:{skip:"تخطَّ إلى المحتوى",brand:"نجومي",brandAlt:"NJOOMI",openShort:"افتح التطبيق",name:"نجومي",h1:"كل إنجاز يستاهل نجمة",
+      lead:"تطبيق عائلي يحوّل المهام اليومية إلى نجوم. يضيف الوالدان المهام، ويجمع الأطفال النجوم، ثم تختار العائلة المكافآت معًا.",
+      open:"ابدأ مع عائلتك",soon:"قريبًا على Google Play و App Store",
+      hi:"مرحبًا، أنا علي! اضغط على النجوم وأعطني خمس نجمات.",more:"رائع! بقي {n}.",
+      done:"شكرًا! هكذا يجمع أطفالكم النجوم كل يوم.",doneBtn:"ابدأ مع عائلتك",again:"العب مرة أخرى",
+      aliAlt:"علي، صديق نجومي، يقفز ممسكًا بنجمة",starLbl:"أعطِ علي نجمة",jar:"{n} من 5 نجمات",
+      howT:"كيف يعمل نجومي",howI:"ثلاث خطوات بسيطة، وتصبح المهام اليومية لعبة يحبها الجميع.",
+      s1T:"الوالدان يضيفان المهام",s1:"الصلاة، الواجبات، ترتيب الغرفة… ولكل مهمة عدد نجوم. ويمكن للمهام أن تتوقف تلقائيًا في عطلة نهاية الأسبوع والإجازات.",
+      s2T:"الأطفال يجمعون النجوم",s2:"ينجز الطفل المهمة من جهازه، ويوافق أحد الوالدين، فتنضم النجوم إلى رصيده.",
+      s3T:"النجوم تتحول إلى مكافآت",s3:"مكافآت تختارونها معًا، مع صورها، أو مكافأة حلم يدّخر الطفل نجومه لها يومًا بعد يوم.",
+      pairT:"مصمم للوالدين والأطفال",pairI:"كل فرد في العائلة يرى ما يحتاجه فقط، بلغته المفضلة: العربية أو الإنجليزية.",
+      parT:"للوالدين",p1:"قوالب مهام جاهزة، أو مهامكم الخاصة",p2:"موافقة على المهام وطلبات المكافآت بلمسة واحدة",p3:"ولي أمر ثانٍ يشارككم المتابعة",p4:"تذكيرات يومية وأسبوعية حتى لا تفوتكم موافقة",
+      kidT:"للأطفال",k1:"بدون بريد إلكتروني: يُربط الجهاز برمز من الوالدين",k2:"مهام اليوم واضحة وكبيرة وسهلة اللمس",k3:"متجر مكافآت بالصور، وعدّاد يوضح كم بقي",k4:"يعمل على الآيباد من المتصفح، وعلى أجهزة أندرويد",
+      proT:"وعدنا للعائلات",proI:"النجوم وسيلة تشجيع داخل البيت، لا أكثر.",
+      v1T:"بلا إعلانات",v1:"ولا تتبع لسلوك الأطفال، ولا تتبع للموقع، ولا ملفات عامة للأطفال.",
+      v2T:"الاحتياجات الأساسية ليست مكافأة",v2:"الطعام والتعليم والرعاية والنوم والحب لا تُربط بالنجوم أبدًا.",
+      v3T:"النجوم لا تُشترى ولا تُباع",v3:"وإذا اخترتم مكافأة مالية، يقدّمها الوالدان بأنفسهم خارج التطبيق.",
+      v4T:"بياناتكم ملك لكم",v4:"بيانات كل عائلة منفصلة تمامًا، ويمكنكم تصديرها أو حذفها نهائيًا في أي وقت.",
+      faqT:"أسئلة شائعة",q1:"هل نجومي مجاني؟",a1:"نعم، يمكنكم استخدامه مجانًا الآن من المتصفح.",
+      q2:"على أي أجهزة يعمل؟",a2:"يعمل من متصفح أي جهاز، بما في ذلك الآيباد والآيفون. تطبيق أندرويد ونسخة App Store في الطريق.",
+      q3:"هل يحتاج طفلي إلى بريد إلكتروني؟",a3:"لا. يُنشئ أحد الوالدين حساب العائلة، ثم يُربط جهاز الطفل برمز قصير.",
+      q4:"هل يمكن لأكثر من ولي أمر استخدامه؟",a4:"نعم. يدعو صاحب الحساب ولي أمر ثانيًا بالبريد الإلكتروني أو برمز دعوة.",
+      q5:"كيف أحذف حسابي وبياناتي؟",a5:"من الإعدادات داخل التطبيق: «حذف حسابي نهائيًا». التفاصيل في",privacyLink:"سياسة الخصوصية",
+      endT:"جاهزون لأول نجمة؟",endI:"أنشئوا حساب العائلة وأضيفوا أول مهمة اليوم.",privacy:"الخصوصية وشروط الاستخدام",copy:"© 2026 نجومي",
+      title:"نجومي NJOOMI – كل إنجاز يستاهل نجمة",other:"English"},
+    en:{skip:"Skip to content",brand:"NJOOMI",brandAlt:"نجومي",openShort:"Open the app",name:"NJOOMI",h1:"Every achievement deserves a star",
+      lead:"A family app that turns everyday tasks into stars. Parents add the tasks, children collect stars, and the family chooses the rewards together.",
+      open:"Start with your family",soon:"Coming soon to Google Play and the App Store",
+      hi:"Hi, I'm Ali! Tap the stars to give me five.",more:"Great! {n} to go.",
+      done:"Thank you! That's how your children collect stars every day.",doneBtn:"Start with your family",again:"Play again",
+      aliAlt:"Ali, the NJOOMI friend, jumping with a star",starLbl:"Give Ali a star",jar:"{n} of 5 stars",
+      howT:"How NJOOMI works",howI:"Three simple steps, and daily tasks become a game the whole family enjoys.",
+      s1T:"Parents add the tasks",s1:"Prayer, homework, tidying up… each task is worth stars. Tasks can pause on their own at weekends and holidays.",
+      s2T:"Kids collect stars",s2:"Your child marks a task done on their device, a parent approves it, and the stars go to their balance.",
+      s3T:"Stars become rewards",s3:"Rewards you choose together, with photos, or a dream reward your child saves up for day after day.",
+      pairT:"Made for parents and kids",pairI:"Everyone in the family sees only what they need, in the language they prefer: Arabic or English.",
+      parT:"For parents",p1:"Ready-made task templates, or your own",p2:"Approve tasks and reward requests in one tap",p3:"A second parent can follow along with you",p4:"Daily and weekly reminders so no approval gets missed",
+      kidT:"For kids",k1:"No email needed: devices link with a code from a parent",k2:"Today's tasks are big, clear and easy to tap",k3:"A rewards store with photos, and a counter showing how far to go",k4:"Works on iPad in the browser, and on Android",
+      proT:"Our promise to families",proI:"Stars are a way to encourage at home, nothing more.",
+      v1T:"No ads",v1:"No tracking of children's behaviour, no location tracking and no public child profiles.",
+      v2T:"Basic needs are never rewards",v2:"Food, education, care, sleep and love are never tied to stars.",
+      v3T:"Stars can't be bought or sold",v3:"If you choose a cash reward, you give it to your child yourself, outside the app.",
+      v4T:"Your data stays yours",v4:"Each family's data is fully separate, and you can export it or delete it permanently at any time.",
+      faqT:"Questions",q1:"Is NJOOMI free?",a1:"Yes. You can use it free today in your browser.",
+      q2:"Which devices does it work on?",a2:"It works in the browser on any device, including iPad and iPhone. The Android app and the App Store version are on the way.",
+      q3:"Does my child need an email address?",a3:"No. A parent creates the family account, then links the child's device with a short code.",
+      q4:"Can more than one parent use it?",a4:"Yes. The account owner can invite a second parent by email or with an invitation code.",
+      q5:"How do I delete my account and data?",a5:"In the app, open Settings and choose “Delete my account permanently”. Details are in the",privacyLink:"privacy policy",
+      endT:"Ready for the first star?",endI:"Create your family account and add your first task today.",privacy:"Privacy and terms of use",copy:"© 2026 NJOOMI",
+      title:"NJOOMI نجومي – Every achievement deserves a star",other:"العربية"}
+  };
+  var lang;
+  try{ lang=new URLSearchParams(location.search).get('lang') || localStorage.getItem('njoomi-lang'); }catch(e){}
+  if(lang!=='ar'&&lang!=='en'){ lang=(navigator.language||'ar').toLowerCase().indexOf('ar')===0?'ar':'en'; }
+
+  var count=0, stars=[];
+  function t(k,n){ var s=T[lang][k]||''; return n==null?s:s.replace('{n}',n); }
+
+  function apply(){
+    var h=document.documentElement; h.lang=lang; h.dir=lang==='ar'?'rtl':'ltr';
+    document.title=t('title');
+    document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent=t(el.getAttribute('data-t')); });
+    document.querySelectorAll('[data-t-alt]').forEach(function(el){ el.alt=t(el.getAttribute('data-t-alt')); });
+    var b=document.getElementById('langBtn'); b.textContent=t('other'); b.lang=lang==='ar'?'en':'ar';
+    stars.forEach(function(s){ s.setAttribute('aria-label',t('starLbl')); });
+    renderBubble(); renderJar();
+  }
+  document.getElementById('langBtn').addEventListener('click',function(){
+    lang=lang==='ar'?'en':'ar'; try{localStorage.setItem('njoomi-lang',lang);}catch(e){} apply();
+  });
+
+  /* twinkling dust */
+  var dust=document.getElementById('dust');
+  for(var i=0;i<60;i++){ var d=document.createElement('i'); d.style.left=Math.random()*100+'%'; d.style.top=Math.random()*90+'%';
+    d.style.animationDelay=(Math.random()*4)+'s'; if(Math.random()<.25){d.style.width=d.style.height='4px';} dust.appendChild(d); }
+
+  /* the game: give Ali five stars */
+  var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.8l-6.3 3.4L7 14.1 1.8 9.2l7.1-.9z"/></svg>';
+  var stage=document.getElementById('stage'), jar=document.getElementById('jar'), ali=document.getElementById('ali');
+  var bubbleText=document.getElementById('bubbleText'), bubble=document.getElementById('bubble');
+  var spots=[[3,32],[19,44],[5,58],[21,70],[3,84],[58,2],[84,8]]; // % within stage
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for(var j=0;j<5;j++){ var s=document.createElement('span'); s.className='slot'; s.innerHTML=STAR; jar.appendChild(s); }
+
+  function makeStars(){
+    stars.forEach(function(s){s.remove();}); stars=[];
+    spots.forEach(function(p,ix){
+      var b=document.createElement('button'); b.type='button'; b.className='sky-star'; b.innerHTML=STAR;
+      b.style.insetInlineStart=p[0]+'%'; b.style.top=p[1]+'%'; b.style.animationDelay=(ix*.4)+'s';
+      b.setAttribute('aria-label',t('starLbl'));
+      b.addEventListener('click',function(){ give(b); });
+      stage.appendChild(b); stars.push(b);
+    });
+  }
+  function renderJar(){
+    [].forEach.call(jar.children,function(s,ix){ s.classList.toggle('on',ix<count); });
+    jar.setAttribute('aria-label',t('jar',count));
+  }
+  function renderBubble(){
+    if(count>=5){
+      bubbleText.textContent=t('done');
+      var box=bubble.querySelector('.acts');
+      if(!box){ box=document.createElement('span'); box.className='acts';
+        var a=document.createElement('a'); a.className='btn btn-gold btn-sm'; a.href='https://hussainalhaj.github.io/njoomi/';
+        var r=document.createElement('button'); r.type='button'; r.className='lang'; r.addEventListener('click',reset);
+        box.appendChild(a); box.appendChild(r); bubble.appendChild(box); }
+      box.querySelector('a').textContent=t('doneBtn'); box.querySelector('button').textContent=t('again');
+    } else {
+      bubbleText.textContent= count===0? t('hi') : t('more',5-count);
+    }
+  }
+  function give(btn){
+    if(count>=5) return;
+    btn.classList.add('gone'); btn.disabled=true;
+    var target=jar.children[count];
+    var done=function(){ count++; renderJar(); renderBubble();
+      if(count===5){ ali.classList.remove('cheer'); void ali.offsetWidth; ali.classList.add('cheer');
+        stars.forEach(function(s){ s.classList.add('gone'); s.disabled=true; });
+        var a=bubble.querySelector('a'); if(a) a.focus({preventScroll:true}); } };
+    if(reduce){ done(); return; }
+    var from=btn.getBoundingClientRect(), to=target.getBoundingClientRect();
+    var f=document.createElement('div'); f.className='flyer'; f.innerHTML=STAR;
+    f.style.left=(from.left+from.width/2-21)+'px'; f.style.top=(from.top+from.height/2-21)+'px'; document.body.appendChild(f);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      f.style.transform='translate('+(to.left+to.width/2-from.left-from.width/2)+'px,'+(to.top+to.height/2-from.top-from.height/2)+'px) scale(.7) rotate(180deg)';
+    }); });
+    setTimeout(function(){ f.remove(); done(); },720);
+  }
+  function reset(){
+    count=0; var box=bubble.querySelector('.acts'); if(box)box.remove();
+    makeStars(); apply(); if(stars[0]) stars[0].focus();
+  }
+  makeStars(); apply();
+})();
+</script>
+</body>
+</html>
